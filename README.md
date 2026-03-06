@@ -1,5 +1,6 @@
 # PDF downloading scripts
 Two Python scripts for retrieving PDF files from a list of URLs stored in an excel sheet (.xlsx)
+### Now with TESTS!!!
 
 ## Requirements
 pandas      (for handling .xlsx and .csv)
@@ -69,3 +70,33 @@ This will save the status code for the files that have been checked so far, and 
 
 The script currently has hardcoded parameters for not attempting to re-download existsing PDFs and to suppress errors about bad SSL requests.
 It may be useful to manually change these values for debugging purposes
+
+
+## Testing
+There is created test in the Test folder, along with some Mock files.
+
+## What has been tested?
+Tests mainly cover the create_download_format.py, with a lot of focus on checking the input and output files, since the program is structed by writing in the commandline interface, there is an enhance oppertunity for file errors.
+
+## Changes in the original code
+I only added a main() to make it easier to call
+
+## Notes and questions for the main program
+1. Lidt forvirrende med hvordan det skal køres, men giver mening efter forklaring, 
+evt. i stedet lav at man bedre kan difinere excel ark, colonne mv. i stedet for at køre 2 script
+Eller tilføj muligheden for at køre det ene script efter det andet, fx ved at man skal kalde en special function i download_files, hvor den så køre Create_download_format først og derefter dens egne main function
+det gør det også lidt mere som det efter spurgte, men stadigvæk giver dig mulighed for at have det oppdelt så du nemt kan skifte noget af det ud
+Det er også en mulighed at lave forskellige funtioner alt efter hvilket format der gives som input fil, så den kalder en funtion hvis det er xlsx og en anden hvis det er csv
+
+2. Ville være fedt med at den kunne vise fejlende i status doc, for at man hurtigere kan se hvilke de giver
+
+3. Et tip, lav en git ignore fil til downloaded filer og andre temp som .csv
+
+4. Når du nu laver excempel på hvordan det skal køres, så kunne det være smart også at have diffination til input filer
+
+5. der er ikke meget check om de filer der kommer ind i Create_download_format
+
+6. det kan tages med i overvejelse om den fil du laver med download format, skal kunne ligges specifikke steder? speciet hvis den skal kaldes igen? eller om den måske skal slettes igen efter brug?
+
+
+Otherwise a good program :)

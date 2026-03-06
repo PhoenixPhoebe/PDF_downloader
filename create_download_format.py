@@ -14,14 +14,12 @@ def extract_download_format(file_name_in, file_name_out = "to_download.csv"):
     Col 3 = file address 3
     ...
     """
-    extracted_format = df[["BRnum", "Pdf_URL", "Report Html Address"]]
-    extracted_format = extracted_format[0:100]
+    extracted_format = df[["BRnum", "Pdf_URL", "Report_Html_Address"]]
+    extracted_format = extracted_format[0:10]
     extracted_format.to_csv(file_name_out, index=False, header=False, sep="\t")
 
 
-
-
-if __name__ == "__main__":
+def main():
     if len(sys.argv) > 1:
         file_name_in = sys.argv[1]
         file_name_out = "to_download.csv" # Default output file name
@@ -36,3 +34,7 @@ if __name__ == "__main__":
         print("Using default name for output file: \"to_download.csv\"")
     
     extract_download_format(file_name_in, file_name_out)
+
+
+if __name__ == "__main__":
+   main()
